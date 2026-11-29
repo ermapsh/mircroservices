@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: api_gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: inventoryService
+              uri: lb://INVENTORYSERVICE
+              predicates:
+                - Path=/api/v1/inventory/**
+                - Method=GET,POST,PUT,DELETE
+              filters:
+                - StripPrefix=2
+                - AddRequestHeader=X-Custom-Header, Mahesh
+
+            - id: orderService
+              uri: lb://ORDERSERVICE
+              predicates:
+                - Path=/api/v1/orders/**
+                - Method=GET,POST,PUT,DELETE
+              filters:
+                - StripPrefix=2
+                - RedirectTo=302, https://maheshmestri.vercel.app # redirection
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8080

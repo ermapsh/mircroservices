@@ -1,4 +1,4 @@
-package com.ermapsh.discoveryService;
+package com.ermapsh.ecommerce.discoveryService;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

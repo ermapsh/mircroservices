@@ -1,7 +1,7 @@
 server:
   port: 9010
   servlet:
-    context-path: /api/v1
+    context-path: /inventory
 
 eureka:
   client:
@@ -31,3 +31,11 @@ spring:
     init:
       mode: always
       data-locations: classpath:data.sql
+
+logging:
+  level:
+    root: INFO
+    com:
+      ermapsh:
+        ecommerce:
+          inventoryService: DEBUG

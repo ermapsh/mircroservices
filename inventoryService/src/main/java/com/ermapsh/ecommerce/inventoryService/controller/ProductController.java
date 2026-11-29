@@ -2,7 +2,9 @@ package com.ermapsh.ecommerce.inventoryService.controller;
 
 import com.ermapsh.ecommerce.inventoryService.dto.ProductDto;
 import com.ermapsh.ecommerce.inventoryService.service.ProductService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.web.bind.annotation.*;
@@ -11,8 +13,9 @@ import org.springframework.web.client.RestClient;
 import java.util.List;
 
 @RestController
-@RequestMapping("/product")
+@RequestMapping("/products")
 @RequiredArgsConstructor
+@Slf4j
 public class ProductController {
 
     private final DiscoveryClient discoveryClient;
@@ -21,10 +24,13 @@ public class ProductController {
     private final RestClient restClient;
 
     @GetMapping("/fetchFromOrders")
-    public String fetchFromOrders() {
+    public String fetchFromOrders(HttpServletRequest httpServletRequest) {
+        log.debug("X-Custom-Header is {}", httpServletRequest.getHeader("X-Custom-Header"));
         ServiceInstance orderService = discoveryClient.getInstances("orderService").getFirst();
+        String uri = orderService.getUri() + "/orders/core/hello";
+        log.debug("URI: {}", uri);
         return restClient.get()
-                .uri(orderService.getUri() + "/api/v1/order/hello")
+                .uri(uri)
                 .retrieve()
                 .body(String.class);
     }

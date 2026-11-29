@@ -1,4 +1,4 @@
-package com.ermapsh.discoveryService;
+package com.ermapsh.ecommerce.discoveryService;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
