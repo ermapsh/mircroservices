@@ -27,7 +27,53 @@ spring:
       ddl-auto: create-drop
     defer-datasource-initialization: true
 
-#  sql:
-#    init:
-#      mode: always
-#      data-locations: classpath:data.sql
+# SQL initialization (enable if you have data.sql)
+# sql:
+#   init:
+#     mode: always
+#     data-locations: classpath:data.sql
+
+#  so here lots of instance can be there, so we its make headache to assign.
+#    so we can use generic as configs: and override in  instance too
+resilience4j:
+  retry:
+    configs:
+      max-attempts: 3                  # Maximum 3 attempts (including the original request)
+      wait-duration: 100ms
+    instances:
+      inventoryRetry:
+        wait-duration: 200ms              # Wait 100ms between retry attempts
+
+  ratelimiter:
+    instances:
+      inventoryRateLimiter:
+        limit-refresh-period: 1s          # Permission counter resets every 1 second
+        limit-for-period: 100             # Allow maximum 100 requests per 1 second
+        timeout-duration: 10ms            # Wait maximum 10ms for permission before rejecting
+
+  circuitbreaker:
+
+    instances:
+      inventoryCircuitBreaker:
+        register-health-indicator: true                         # Enable Circuit Breaker health monitoring
+        sliding-window-size: 10                                  # Monitor the last 10 calls
+        failure-rate-threshold: 50                               # Open circuit if failure rate reaches 50%
+        wait-duration-in-open-state: 10s                         # Wait 10 seconds before transitioning to HALF_OPEN
+        permitted-number-of-calls-in-half-open-state: 3          # Allow 3 test calls in HALF_OPEN state
+        sliding-window-type: COUNT_BASED                         # Calculate failure rate based on call count
+        minimum-number-of-calls: 5                               # Minimum 5 calls required before calculating failure rate
+        automatic-transition-from-open-to-half-open-enabled: true # Automatically transition OPEN -> HALF_OPEN
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true                        # Enable Circuit Breaker health indicator
+
+  endpoints:
+    web:
+      exposure:
+        include: "*"                       # Expose all Actuator endpoints
+
+  endpoint:
+    health:
+      show-details: always                 # Show detailed application health information
