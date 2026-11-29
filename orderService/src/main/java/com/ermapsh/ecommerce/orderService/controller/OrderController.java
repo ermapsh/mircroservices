@@ -31,4 +31,10 @@ public class OrderController {
     public OrderRequestDto getOrderById(@PathVariable Long id) {
         return orderService.getOrderById(id);
     }
-}
+
+    @PostMapping("/create-order")
+    public OrderRequestDto createOrder(@RequestBody  OrderRequestDto orderRequestDto){
+        return orderService.createOrder(orderRequestDto);
+    }
+
+ }

@@ -23,7 +23,7 @@ spring:
                 - Method=GET,POST,PUT,DELETE
               filters:
                 - StripPrefix=2
-                - RedirectTo=302, https://maheshmestri.vercel.app # redirection
+#                - RedirectTo=302, https://maheshmestri.vercel.app # redirection
 
 eureka:
   client:
