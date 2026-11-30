@@ -1,10 +1,8 @@
 package com.ermapsh.ecommerce.api_gateway.filters;
 
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.LoggerFactory;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.cloud.gateway.filter.OrderedGatewayFilter;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
@@ -26,6 +24,6 @@ public class GlobalLoggingFilter implements GlobalFilter, Ordered {
 
     @Override
     public int getOrder() {
-        return 5;
+        return -1;
     }
 }

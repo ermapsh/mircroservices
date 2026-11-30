@@ -16,8 +16,8 @@ public class OrderController {
 
     // Get all orders
     @GetMapping("/hello")
-    public String helloOrders() {
-        return "Hello from orders service";
+    public String helloOrders(@RequestHeader("X-User-Id") Long userId) {
+        return "Hello from orders service, UserId is: " + userId;
     }
 
     // Get all orders
@@ -33,8 +33,8 @@ public class OrderController {
     }
 
     @PostMapping("/create-order")
-    public OrderRequestDto createOrder(@RequestBody  OrderRequestDto orderRequestDto){
+    public OrderRequestDto createOrder(@RequestBody OrderRequestDto orderRequestDto) {
         return orderService.createOrder(orderRequestDto);
     }
 
- }
+}

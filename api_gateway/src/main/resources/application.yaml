@@ -15,6 +15,7 @@ spring:
               filters:
                 - StripPrefix=2
                 - AddRequestHeader=X-Custom-Header, Mahesh
+                - name: Authentication
 
             - id: orderService
               uri: lb://ORDERSERVICE
@@ -24,7 +25,16 @@ spring:
               filters:
                 - StripPrefix=2
                 - name: LoggingOrderFilter
-#                - RedirectTo=302, https://maheshmestri.vercel.app # redirection
+                - name: Authentication
+                  args:
+                    isEnabled: true
+                - name: Authorization
+                  args:
+                    roles:
+                      - ADMIN
+                      - USER
+# naming conversion Authentication will work as AuthenticationGatewayFilterFactory
+# - RedirectTo=302, https://maheshmestri.vercel.app # redirection
 
 eureka:
   client:
@@ -33,3 +43,6 @@ eureka:
 
 server:
   port: 8080
+
+jwt:
+  secretKey: SYiMm/yUnrMMLaUGQ6BazZmG6quYttLNqFaRkXKZRSE=
