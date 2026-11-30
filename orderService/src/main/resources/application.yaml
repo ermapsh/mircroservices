@@ -1,79 +1,147 @@
-server:
-  port: 9020
-  servlet:
-    context-path: /orders
 
+# =========================================================
+# SERVER CONFIGURATION
+# =========================================================
+server:
+  port: 9020                         # Order service runs on port 9020
+  servlet:
+    context-path: /orders             # Base URL: http://localhost:9020/orders
+
+
+# =========================================================
+# EUREKA CLIENT CONFIGURATION
+# =========================================================
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://localhost:8761/eureka/  # Eureka server URL
 
+
+# =========================================================
+# SPRING APPLICATION CONFIGURATION
+# =========================================================
 spring:
   application:
-    name: orderService
+    name: orderService                 # Service name registered in Eureka
 
+  # -------------------------------------------------------
+  # DATABASE CONFIGURATION
+  # -------------------------------------------------------
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/order}
-    username: ${DB_USER:}
-    password: ${DB_PASSWORD:}
+    username: ${DB_USER:}              # Read username from environment variable
+    password: ${DB_PASSWORD:}          # Read password from environment variable
     driver-class-name: org.postgresql.Driver
 
+  # -------------------------------------------------------
+  # JPA / HIBERNATE CONFIGURATION
+  # -------------------------------------------------------
   jpa:
-    show-sql: true
+    show-sql: true                     # Print SQL queries in console
+    open-in-view: false                # Disable Open Session in View
+
     properties:
       hibernate:
-        format_sql: true
+        format_sql: true               # Format SQL queries for readability
+
     hibernate:
-      ddl-auto: create-drop
-    defer-datasource-initialization: true
+      ddl-auto: update                 # Update schema without dropping existing data
 
-# SQL initialization (enable if you have data.sql)
-# sql:
-#   init:
-#     mode: always
-#     data-locations: classpath:data.sql
 
-#  so here lots of instance can be there, so we its make headache to assign.
-#    so we can use generic as configs: and override in  instance too
+# =========================================================
+# RESILIENCE4J CONFIGURATION
+# =========================================================
 resilience4j:
-  retry:
-    configs:
-      max-attempts: 3                  # Maximum 3 attempts (including the original request)
-      wait-duration: 100ms
-    instances:
-      inventoryRetry:
-        wait-duration: 200ms              # Wait 100ms between retry attempts
 
+  # -------------------------------------------------------
+  # 1. RETRY CONFIGURATION
+  # -------------------------------------------------------
+  retry:
+
+    # Generic reusable configurations.
+    # Define common retry properties once and reuse them
+    # across multiple service instances.
+    configs:
+      default:
+        max-attempts: 3                # Total attempts, including original request
+        wait-duration: 100ms           # Default delay between retry attempts
+
+    # Individual retry instances.
+    # Each instance can inherit the default configuration
+    # and override specific properties when required.
+    instances:
+
+      inventoryRetry:
+        base-config: default           # Inherit properties from configs.default
+        wait-duration: 200ms           # Override default wait duration
+
+      paymentRetry:
+        base-config: default           # Uses 3 attempts and 100ms delay
+
+      productRetry:
+        base-config: default
+        max-attempts: 5                # Override default attempts (5 total)
+
+
+  # -------------------------------------------------------
+  # 2. RATE LIMITER CONFIGURATION
+  # -------------------------------------------------------
   ratelimiter:
     instances:
+
       inventoryRateLimiter:
-        limit-refresh-period: 1s          # Permission counter resets every 1 second
-        limit-for-period: 100             # Allow maximum 100 requests per 1 second
-        timeout-duration: 10ms            # Wait maximum 10ms for permission before rejecting
+        limit-refresh-period: 1s       # Refresh permission counter every second
+        limit-for-period: 100          # Allow maximum 100 calls per second
+        timeout-duration: 10ms         # Wait maximum 10ms for permission
 
+
+  # -------------------------------------------------------
+  # 3. CIRCUIT BREAKER CONFIGURATION
+  # -------------------------------------------------------
   circuitbreaker:
-
     instances:
-      inventoryCircuitBreaker:
-        register-health-indicator: true                         # Enable Circuit Breaker health monitoring
-        sliding-window-size: 10                                  # Monitor the last 10 calls
-        failure-rate-threshold: 50                               # Open circuit if failure rate reaches 50%
-        wait-duration-in-open-state: 10s                         # Wait 10 seconds before transitioning to HALF_OPEN
-        permitted-number-of-calls-in-half-open-state: 3          # Allow 3 test calls in HALF_OPEN state
-        sliding-window-type: COUNT_BASED                         # Calculate failure rate based on call count
-        minimum-number-of-calls: 5                               # Minimum 5 calls required before calculating failure rate
-        automatic-transition-from-open-to-half-open-enabled: true # Automatically transition OPEN -> HALF_OPEN
 
+      inventoryCircuitBreaker:
+
+        register-health-indicator: true
+        # Expose circuit breaker health information through Actuator
+
+        sliding-window-size: 10
+        # Consider the last 10 calls when calculating failure rate
+
+        failure-rate-threshold: 50
+        # Open circuit when failure rate reaches 50%
+
+        wait-duration-in-open-state: 10s
+        # Remain OPEN for 10 seconds before allowing HALF_OPEN transition
+
+        permitted-number-of-calls-in-half-open-state: 3
+        # Allow 3 test calls in HALF_OPEN state
+
+        sliding-window-type: COUNT_BASED
+        # Calculate failure rate based on number of calls, not time
+
+        minimum-number-of-calls: 5
+        # Require at least 5 calls before calculating failure rate
+
+        automatic-transition-from-open-to-half-open-enabled: true
+        # Automatically transition OPEN -> HALF_OPEN after wait duration
+
+
+# =========================================================
+# SPRING BOOT ACTUATOR CONFIGURATION
+# =========================================================
 management:
+
   health:
     circuitbreakers:
-      enabled: true                        # Enable Circuit Breaker health indicator
+      enabled: true                   # Enable circuit breaker health indicators
 
   endpoints:
     web:
       exposure:
-        include: "*"                       # Expose all Actuator endpoints
+        include: "*"                  # Expose all Actuator web endpoints
 
   endpoint:
     health:
-      show-details: always                 # Show detailed application health information
+      show-details: always            # Show detailed health information
