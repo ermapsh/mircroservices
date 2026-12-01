@@ -1,0 +1,63 @@
+01-12-2026 11:32:21.073 [main] [-] INFO  orderService-c.e.e.o.OrderServiceApplication - Starting OrderServiceApplication using Java 25 with PID 99791 (/Users/ermapsh/Development/springboot/tutorials/mico service arch/orderService/target/classes started by ermapsh in /Users/ermapsh/Development/springboot/tutorials/mico service arch)
+01-12-2026 11:32:21.074 [main] [-] INFO  orderService-c.e.e.o.OrderServiceApplication - The following 1 profile is active: "dev"
+01-12-2026 11:32:21.091 [main] [-] INFO  orderService-o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+01-12-2026 11:32:21.091 [main] [-] INFO  orderService-o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=orderService, profiles=[default], label=null, version=a242263bb37dc8db3d74a7e8dc1cb76b179622ec, state=
+01-12-2026 11:32:21.091 [main] [-] INFO  orderService-o.s.c.c.c.ConfigServerConfigDataLoader - Fetching config from server at : http://localhost:8888
+01-12-2026 11:32:21.091 [main] [-] INFO  orderService-o.s.c.c.c.ConfigServerConfigDataLoader - Located environment: name=orderService, profiles=[dev], label=null, version=a242263bb37dc8db3d74a7e8dc1cb76b179622ec, state=
+01-12-2026 11:32:21.464 [main] [-] INFO  orderService-o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+01-12-2026 11:32:21.515 [main] [-] INFO  orderService-o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+01-12-2026 11:32:21.703 [main] [-] INFO  orderService-o.s.cloud.context.scope.GenericScope - BeanFactory id=9e6e642c-c836-3db4-933a-e365a929646e
+01-12-2026 11:32:22.082 [main] [-] INFO  orderService-o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 9020 (http)
+01-12-2026 11:32:22.091 [main] [-] INFO  orderService-o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9020"]
+01-12-2026 11:32:22.092 [main] [-] INFO  orderService-o.a.catalina.core.StandardService - Starting service [Tomcat]
+01-12-2026 11:32:22.092 [main] [-] INFO  orderService-o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+01-12-2026 11:32:22.126 [main] [-] INFO  orderService-o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1034 ms
+01-12-2026 11:32:22.361 [main] [-] INFO  orderService-org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+01-12-2026 11:32:22.392 [main] [-] INFO  orderService-org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+01-12-2026 11:32:22.641 [main] [-] INFO  orderService-o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+01-12-2026 11:32:22.671 [main] [-] INFO  orderService-com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+01-12-2026 11:32:22.715 [main] [-] INFO  orderService-com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4769e70c
+01-12-2026 11:32:22.716 [main] [-] INFO  orderService-com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+01-12-2026 11:32:22.768 [main] [-] INFO  orderService-o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/order]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: order/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+01-12-2026 11:32:23.214 [main] [-] INFO  orderService-org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+01-12-2026 11:32:23.258 [main] [-] INFO  orderService-o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+01-12-2026 11:32:23.319 [main] [-] INFO  orderService-o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+01-12-2026 11:32:23.485 [main] [-] INFO  orderService-o.s.c.o.FeignClientFactoryBean - For 'inventoryService' URL not provided. Will try picking an instance via load-balancing.
+01-12-2026 11:32:24.023 [main] [-] INFO  orderService-o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestClient.
+01-12-2026 11:32:24.043 [main] [-] WARN  orderService-o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+01-12-2026 11:32:24.053 [main] [-] INFO  orderService-o.s.b.a.e.web.EndpointLinksResolver - Exposing 26 endpoints beneath base path '/actuator'
+01-12-2026 11:32:24.094 [main] [-] INFO  orderService-o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+01-12-2026 11:32:24.105 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+01-12-2026 11:32:24.107 [main] [-] INFO  orderService-c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Disable delta property : false
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Application is null : false
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Application version is -1: true
+01-12-2026 11:32:24.110 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+01-12-2026 11:32:24.271 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - The response status is 200
+01-12-2026 11:32:24.272 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+01-12-2026 11:32:24.272 [main] [-] INFO  orderService-c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+01-12-2026 11:32:24.273 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1796104944273 with initial instances count: 4
+01-12-2026 11:32:24.276 [main] [-] INFO  orderService-o.s.c.n.e.s.EurekaServiceRegistry - Registering application ORDERSERVICE with eureka with status UP
+01-12-2026 11:32:24.277 [main] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1796104944277, current=UP, previous=STARTING]
+01-12-2026 11:32:24.278 [DiscoveryClient-InstanceInfoReplicator-%d] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDERSERVICE/192.168.1.2:orderService:9020: registering service...
+01-12-2026 11:32:24.278 [main] [-] INFO  orderService-o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9020"]
+01-12-2026 11:32:24.289 [main] [-] INFO  orderService-o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 9020 (http) with context path '/orders'
+01-12-2026 11:32:24.290 [main] [-] INFO  orderService-o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 9020
+01-12-2026 11:32:24.321 [DiscoveryClient-InstanceInfoReplicator-%d] [-] INFO  orderService-c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDERSERVICE/192.168.1.2:orderService:9020 - registration status: 204
+01-12-2026 11:32:24.325 [main] [-] INFO  orderService-c.e.e.o.OrderServiceApplication - Started OrderServiceApplication in 5.692 seconds (process running for 6.062)
+01-12-2026 11:37:24.115 [AsyncResolver-bootstrap-executor-%d] [-] INFO  orderService-c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+01-12-2026 11:42:24.123 [AsyncResolver-bootstrap-executor-%d] [-] INFO  orderService-c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
